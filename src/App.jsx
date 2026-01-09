@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Github, Linkedin, Twitter, Mail, Download, ExternalLink, Code } from "lucide-react";
 import { motion } from "framer-motion";
+import { Menu, X } from "lucide-react";
 
 const roles = [
   "Full Stack Developer",
@@ -44,52 +45,89 @@ export default function App() {
 
 /* NAVBAR */
 function Navbar() {
-  return (
-    <nav className="fixed top-0 w-full z-50 bg-black/40 backdrop-blur border-b border-white/10">
-      <div className="max-w-6xl mx-auto px-6 py-4 flex justify-between items-center">
-        <h1 className="font-bold flex items-center gap-2">
-          <Code size={18} /> MyPortfolio
-        </h1>
-        <div className="hidden md:flex gap-6 text-sm">
-          <a
-            href="#home"
-            className="relative text-sm text-gray-300 hover:text-indigo-400 transition after:absolute after:left-0 after:-bottom-1 after:h-[2px] after:w-0 after:bg-indigo-400 after:transition-all after:duration-300 hover:after:w-full"
-          >
-            Home
-          </a>
+  const [open, setOpen] = useState(false);
 
-          <a
-            href="#about"
-            className="relative text-sm text-gray-300 hover:text-indigo-400 transition after:absolute after:left-0 after:-bottom-1 after:h-[2px] after:w-0 after:bg-indigo-400 after:transition-all after:duration-300 hover:after:w-full"
-          >
-            About
-          </a>
-          <a
-            href="#projects"
-            className="relative text-sm text-gray-300 hover:text-indigo-400 transition after:absolute after:left-0 after:-bottom-1 after:h-[2px] after:w-0 after:bg-indigo-400 after:transition-all after:duration-300 hover:after:w-full"
-          >
-            Projects
-          </a>
-          <a
-            href="#contact"
-            className="relative text-sm text-gray-300 hover:text-indigo-400 transition after:absolute after:left-0 after:-bottom-1 after:h-[2px] after:w-0 after:bg-indigo-400 after:transition-all after:duration-300 hover:after:w-full"
-          >
-            Contact
-          </a>
+  return (
+    <nav className="fixed top-0 w-full z-50 bg-black/60 backdrop-blur border-b border-white/10">
+      <div className="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
+        {/* Logo */}
+<span className="text-xl md:text-2xl font-bold tracking-wide text-indigo-300
+               transition-all duration-300 cursor-pointer
+               hover:text-indigo-400 hover:-translate-y-[1px]
+               hover:drop-shadow-[0_0_8px_rgba(99,102,241,0.5)]">
+  My Portfolio
+</span>
+
+
+
+
+        {/* Desktop Nav */}
+        <div className="hidden md:flex items-center gap-8">
+          {["Home", "About", "Projects", "Contact"].map((item) => (
+            <a
+              key={item}
+              href={`#${item.toLowerCase()}`}
+              className="relative text-sm text-gray-300 hover:text-indigo-400 transition
+                         after:absolute after:left-0 after:-bottom-1 after:h-[2px]
+                         after:w-0 after:bg-indigo-400 after:transition-all
+                         hover:after:w-full"
+            >
+              {item}
+            </a>
+          ))}
+
           <a
             href="/resume.pdf"
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center gap-1 hover:text-indigo-400 transition"
+            className="ml-4 px-4 py-2 text-sm border border-white/20 rounded-lg
+                       hover:border-indigo-400 hover:text-indigo-400 transition"
           >
-            <Download size={16} /> Resume
+            Resume
           </a>
+        </div>
 
+        {/* Mobile Toggle */}
+        <button
+          className="md:hidden text-gray-300"
+          onClick={() => setOpen(!open)}
+        >
+          {open ? <X /> : <Menu />}
+        </button>
+      </div>
+
+      {/* Mobile Menu */}
+      <div
+        className={`md:hidden transition-all duration-300 overflow-hidden
+        ${open ? "max-h-96 opacity-100" : "max-h-0 opacity-0"}`}
+      >
+        <div className="bg-black/90 backdrop-blur border-t border-white/10 px-6 py-6 space-y-6">
+          {["Home", "About", "Projects", "Contact"].map((item) => (
+            <a
+              key={item}
+              href={`#${item.toLowerCase()}`}
+              onClick={() => setOpen(false)}
+              className="block text-lg text-gray-300 hover:text-indigo-400 transition"
+            >
+              {item}
+            </a>
+          ))}
+
+          <a
+            href="/resume.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="block text-center px-4 py-3 border border-white/20 rounded-lg
+                       hover:border-indigo-400 hover:text-indigo-400 transition"
+          >
+            Resume
+          </a>
         </div>
       </div>
     </nav>
   );
 }
+
 
 /* HERO */
 function Hero({ text }) {
